@@ -1,0 +1,9 @@
+* -text
+*.bin binary
+*.so binary
+*.aar binary
+*.jar binary
+*.mp4 binary
+*.jpg binary
+*.png binary
+*.glb binary

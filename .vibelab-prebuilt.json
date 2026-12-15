@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "processor_revision": "il2cpp-prebuild-v7-cross-platform",
+  "il2cpp_so_sha256": "8fb85d0033988919e2d16b68a5cd77fea41bd89a207e0c4fe2c56e238b6c3698",
+  "global_metadata_sha256": "58426d6fc75ba47c42293ed07ed0612f4d6c433e9c1eee0f35c1db95c703bb9a",
+  "unity_version": "6000.3.25f1",
+  "unity_template_version": "22",
+  "ndk_version": "27.2.12479018",
+  "abi": [
+    "arm64-v8a"
+  ],
+  "target_sdk": 36,
+  "application_id": "com.starquest.prototype",
+  "native_inventory": [
+    {
+      "name": "lib_burst_generated.so",
+      "sha256": "47a434a293d0786e1134bdce0b4d87d07081e0607911016cfc2ae6b808311f9b"
+    },
+    {
+      "name": "libil2cpp.so",
+      "sha256": "8fb85d0033988919e2d16b68a5cd77fea41bd89a207e0c4fe2c56e238b6c3698"
+    },
+    {
+      "name": "libmain.so",
+      "sha256": "8c63eeda160250bc1e8a882a2f9298514a2d8a3a718e5cd0fa4f8150fae7a68b"
+    },
+    {
+      "name": "libPicoAmbisonicDecoder.so",
+      "sha256": "6d52d4ddd2422a4fb4cf1b76bcd6edaf087a9606dabc7c14e95fb1d99512cbd4"
+    },
+    {
+      "name": "libPicoAudioRouter.so",
+      "sha256": "639d5a2f851760896f4638ef0c8e0b3e05e6c01552148deebedb92c00fe09673"
+    },
+    {
+      "name": "libPicoAudioSDKUnityNativePlugin.so",
+      "sha256": "e5d04e7a51d2248c0ba54d4bb4b8c11230c139ab56c4f037cd8181a07fef5167"
+    },
+    {
+      "name": "libunity.so",
+      "sha256": "224a08198cb645df2ad0a3d7d453f182977b98830148d939d27e3e6a65e17ff2"
+    },
+    {
+      "name": "libUnityOpenXRHands.so",
+      "sha256": "924d3d3ea553b71240eb998b660d4568dde1ca16afd9c39608ffbd25ba96fc16"
+    }
+  ],
+  "generated_at": "2026-12-15T12:08:56.853403+00:00"
+}

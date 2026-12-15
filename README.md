@@ -1,15 +1,29 @@
-# StarQuest · 摘星
+# 摘星 StarQuest
 
-StarQuest is a mixed-reality tabletop comedy for PICO. You peel a sticky note off a steam engine and shrink to discover you just removed a town's bridge. You set things right, then the townspeople look up. A giant hand turns an incoming asteroid into a meteor shower.
+【PICO Space Program 参赛作品】
 
-StarQuest 是一款面向 PICO 的混合现实桌面游戏，目前处于原型阶段。
+桥工说，桥掉了一截。拿起黄铜缩放灯，照向另一只手摊开的掌心。街道缩回桌面，刚才还跨不过去的断桥，变成了你两根手指就能捏起的一段铁桁架。
 
-## Development setup
+Questant 为 PICO 制作的坐姿互动叙事游戏。在小镇和巨人两个尺度间穿行，帮居民搭桥、操作黄铜手轮与红旗机关，在照相馆把星图底片对齐，再去轨道上拦截小行星。回到镇上，可以在南台、西廊、东廊、北市四处停留，仰望流星雨。
 
-1. Install Node.js 20 or later, Git, and Unity **6000.3.25f1** with Android Build Support, Android SDK & NDK Tools, and OpenJDK.
-2. On Windows, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Initialize-Game.ps1` from the repository root. It installs PICO CLI 0.7.0 locally and generates a Unity Spatial project in `Game/`.
-3. Open `Game/` in Unity, let Unity resolve its dependencies, and select Android as the build target. Use the template's sample scene for the first build.
+## 体验 1.1.0
 
-This repository currently contains the setup script. The Unity project is generated from PICO's upstream template. Unity, PICO dependencies, and generated template files are governed by their respective terms. The MIT license covers StarQuest's original repository files.
+从 [GitHub Release](https://github.com/valerioli/starquest/releases/tag/v1.1.0) 下载 `StarQuest-1.1.0.apk`。包名 `com.starquest.prototype`，内部编号 24。请打开手部追踪，坐在身前有活动空间的位置。捏合抓取，跟随工位提示移动，松手安装。片尾出现选项后可以切换观景点、重玩或结束。
 
-[PICO Unity quickstart](https://developer.picoxr.com/document/pico-cli/quickstart-unity/) · [Unity Android setup](https://docs.unity3d.com/Manual/android-sdksetup.html)
+本次重做了主要工位的道具和动作反馈，调整了说话角色的表情与口型、缩放过渡和小行星碎片效果。设备追踪、双眼相机及原有手势继续使用 PICO 路径。开发机回放和离线构建均不能替代最终头显测试。
+
+## Android 工程
+
+根目录为 Unity 6000.3.25f1 导出的 arm64 Android 工程。设置 JDK 17 和 Android SDK 路径，安装 SDK Platform 36、Build Tools 36.0.0 和 Gradle 9.3.1。运行以下命令。
+
+```sh
+gradle :launcher:assembleRelease
+```
+
+- `launcher/` 和 `unityLibrary/` 包含启动资源、清单、Android 代码、XR 依赖和已编译的 IL2CPP 库。仓库不含开发者签名密钥。自行构建使用本地调试证书，覆盖安装要检查签名。
+- `packaging/stream/` 内 19 个二进制分片由 Gradle 按序复原为 `data.unity3d`，打包前校验 `packaging/stream.sha256`。请完整获取仓库文件。
+- `Game/Assets/StarQuest/` 为游戏 C# 源码、着色器和编辑器脚本，`Game/Import/` 记录道具纹理导入策略。这里提供的是可直接打包的 Android 导出工程和游戏代码。原始美术工程、Unity 编辑器缓存与第三方素材母版不在仓库中。改动 C# 后需要在具备相应资产的 Unity 工程重新导出。根目录的早期初始化脚本不参与本版构建。
+
+## 许可与致谢
+
+原创代码许可见 [LICENSE](LICENSE)。Unity、PICO SDK、第三方依赖及其资源遵循各自许可。发行内容中的影像、配音和美术素材授权独立于源码许可。夜景采用 Greg Zaal 的 [Dikhololo Night](https://polyhaven.com/a/dikhololo_night)（[CC0](https://polyhaven.com/license)）。轨道场景星图来自 [NASA/Goddard Space Flight Center Scientific Visualization Studio](https://science.nasa.gov/svs/deep-star-maps/)，参见 [NASA 媒体使用说明](https://www.nasa.gov/nasa-brand-center/images-and-media/)。

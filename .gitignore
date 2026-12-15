@@ -1,2 +1,15 @@
 /.toolchain/
-/Game/
+/Game/Library/
+/Game/Temp/
+/.vibelab/
+/assets/
+/.gradle/
+**/build/
+local.properties
+*.keystore
+*.jks
+*.p12
+*.apk
+.env*
+/shotlist.md
+/.idea/
