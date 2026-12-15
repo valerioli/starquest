@@ -14,10 +14,10 @@ Questant 为 PICO 制作的坐姿互动叙事游戏。在小镇和巨人两个�
 
 ## Android 工程
 
-根目录为 Unity 6000.3.25f1 导出的 arm64 Android 工程。设置 JDK 17 和 Android SDK 路径，安装 SDK Platform 36、Build Tools 36.0.0 和 Gradle 9.3.1。运行以下命令。
+根目录为 Unity 6000.3.25f1 导出的 arm64 Android 工程。设置 JDK 17 和 Android SDK 路径，安装 SDK Platform 36 和 Build Tools 36.0.0。在仓库根目录使用自带的 Gradle Wrapper 构建。首次运行会下载 Gradle 9.3.1 并校验 SHA-256。Windows 下使用 gradlew.bat。
 
 ```sh
-gradle :launcher:assembleRelease
+./gradlew assembleRelease --no-daemon --no-parallel --max-workers=2
 ```
 
 - `launcher/` 和 `unityLibrary/` 包含启动资源、清单、Android 代码、XR 依赖和已编译的 IL2CPP 库。仓库不含开发者签名密钥。自行构建使用本地调试证书，覆盖安装要检查签名。

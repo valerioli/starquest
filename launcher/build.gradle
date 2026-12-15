@@ -82,3 +82,38 @@ android {
         }
     }
 }
+
+// Add the town only to the APK. Including it in library AARs would duplicate 1.23 GB per archive.
+// Store the Unity asset as regular Git objects. Rebuild and check the exact
+// byte stream in the generated assets directory before Android merges assets.
+def townParts = rootProject.file('packaging/stream')
+def townAssets = layout.buildDirectory.dir('generated/townAssets')
+def townStream = townAssets.map { it.file('bin/Data/data.unity3d') }
+def packTown = tasks.register('reassembleTown') {
+    inputs.files(fileTree(townParts) { include '*.bin' })
+    inputs.file(rootProject.file('packaging/stream.sha256'))
+    outputs.file(townStream)
+    doLast {
+        def output = townStream.get().asFile
+        output.parentFile.mkdirs()
+        def expected = rootProject.file('packaging/stream.sha256').getText('UTF-8').trim().split(' ')[0]
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        def buffer = new byte[1048576]
+        output.withOutputStream { dest ->
+            fileTree(townParts).matching { include '*.bin' }.files.sort { it.name }.each { part ->
+                part.withInputStream { source ->
+                    int count
+                    while ((count = source.read(buffer)) > 0) {
+                        digest.update(buffer, 0, count)
+                        dest.write(buffer, 0, count)
+                    }
+                }
+            }
+        }
+        if (digest.digest().encodeHex().toString() != expected) {
+            throw new GradleException('Unity data hash mismatch. Check the files in packaging/stream.')
+        }
+    }
+}
+android.sourceSets.main.assets.srcDir(townAssets.get().asFile)
+tasks.named('preBuild').configure { dependsOn packTown }

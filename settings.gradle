@@ -1,7 +1,13 @@
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        google()
+        // Resolve the Android plugin directly from Google and its other dependencies from Maven Central.
+        google {
+            content {
+                includeGroupByRegex("com[.]android.*")
+                includeGroupByRegex("androidx[.].*")
+                includeGroupByRegex("com[.]google[.]testing[.]platform.*")
+            }
+        }
         mavenCentral()
     }
 }
